@@ -72,6 +72,17 @@
                 <h2 class="v1-box-title">Notatki</h2>
             </div>
             <div class="v1-box-body">
+                <form id="note-form" class="mb-3" novalidate>
+                    <div class="mb-2">
+                        <label class="form-label" for="note-content">Treść notatki</label>
+                        <textarea class="form-control" id="note-content" name="content" rows="3" aria-describedby="note-counter note-error"></textarea>
+                        <div class="invalid-feedback" id="note-error"></div>
+                        <div class="form-text" id="note-counter"></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="note-submit">Dodaj notatkę</button>
+                    <div class="v1-message text-danger" id="note-form-message" role="alert"></div>
+                </form>
+
                 <ul class="v1-notes" id="notes-list"></ul>
             </div>
         </div>

@@ -2,12 +2,15 @@ import $ from 'jquery';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import '../shared/icons.css';
 import './legacy.css';
-import { getClient, getNotes, updateContact } from '../shared/api.js';
+import { createNote, getClient, getNotes, updateContact } from '../shared/api.js';
 import { iconClass, LAYOUT_V1 } from '../shared/icons.js';
 import { formatDateTime, fullName } from '../shared/format.js';
+import { formatNoteCounter, normalizeNoteContent, resolveNoteSubmitError, validateNoteContent } from '../shared/note-validation.js';
 
 var CLIENT_ID = 1;
 var contacts = [];
+var notes = [];
+var noteSubmitting = false;
 
 function buildIcon(name) {
     return $('<i>').addClass(iconClass(name, LAYOUT_V1)).attr('aria-hidden', 'true');
@@ -81,15 +84,15 @@ function buildNoteItem(note) {
     );
 }
 
-function renderNotes(notes) {
+function renderNotes(items) {
     var $list = $('#notes-list').empty();
 
-    if (notes.length === 0) {
+    if (items.length === 0) {
         $list.append($('<li class="v1-note">').text('Brak notatek.'));
         return;
     }
 
-    $list.append(notes.map(buildNoteItem));
+    $list.append(items.map(buildNoteItem));
 }
 
 function openContactForm(contactId) {
@@ -128,6 +131,68 @@ function saveContact(event) {
         });
 }
 
+function updateNoteCounter() {
+    $('#note-counter').text(formatNoteCounter($('#note-content').val()));
+}
+
+function showNoteFieldError(message) {
+    $('#note-content').toggleClass('is-invalid', !!message).attr('aria-invalid', message ? 'true' : 'false');
+    $('#note-error').text(message);
+}
+
+function handleNoteInput() {
+    var $content = $('#note-content');
+
+    updateNoteCounter();
+
+    // Typing only clears an existing field error. New errors appear on submit.
+    if ($content.hasClass('is-invalid') && validateNoteContent($content.val()) === '') {
+        showNoteFieldError('');
+    }
+}
+
+function submitNote(event) {
+    event.preventDefault();
+
+    if (noteSubmitting) {
+        return;
+    }
+
+    var $content = $('#note-content');
+    var $submit = $('#note-submit');
+    var error = validateNoteContent($content.val());
+
+    showNoteFieldError(error);
+    $('#note-form-message').text('');
+
+    if (error) {
+        return;
+    }
+
+    noteSubmitting = true;
+    $content.prop('readOnly', true);
+    $submit.prop('disabled', true).text('Zapisywanie…');
+
+    createNote(CLIENT_ID, normalizeNoteContent($content.val()))
+        .then(function (note) {
+            notes.unshift(note);
+            renderNotes(notes);
+            $content.val('');
+            updateNoteCounter();
+        })
+        .catch(function (submitError) {
+            var resolved = resolveNoteSubmitError(submitError);
+
+            showNoteFieldError(resolved.fieldError);
+            $('#note-form-message').text(resolved.formError);
+        })
+        .finally(function () {
+            noteSubmitting = false;
+            $content.prop('readOnly', false);
+            $submit.prop('disabled', false).text('Dodaj notatkę');
+        });
+}
+
 $(function () {
     getClient(CLIENT_ID).then(function (client) {
         renderClient(client);
@@ -135,7 +200,17 @@ $(function () {
         renderContacts();
     });
 
-    getNotes(CLIENT_ID).then(renderNotes);
+    getNotes(CLIENT_ID).then(function (loaded) {
+        // A note added before this response arrives is already in `notes` and must stay on top.
+        var knownIds = notes.map(function (note) { return note.id; });
+
+        notes = notes.concat(loaded.filter(function (note) { return knownIds.indexOf(note.id) === -1; }));
+        renderNotes(notes);
+    });
+
+    updateNoteCounter();
+    $('#note-content').on('input', handleNoteInput);
+    $('#note-form').on('submit', submitNote);
 
     $('#only-active').on('change', renderContacts);
 
