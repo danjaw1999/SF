@@ -18,10 +18,19 @@ function renderClient(client) {
     );
 }
 
+function visibleContacts() {
+    var onlyActive = $('#only-active').is(':checked');
+
+    return contacts.filter(function (contact) {
+        return !onlyActive || contact.active;
+    });
+}
+
 function renderContacts() {
     var $body = $('#contacts-body').empty();
+    var visible = visibleContacts();
 
-    $.each(contacts, function (index, contact) {
+    $.each(visible, function (index, contact) {
         var shared = '';
         if (contact.sharedWith.length > 0) {
             shared = '<div class="v1-shared"><i class="' + iconClass('shared', LAYOUT_V1) + '"></i> Kontakt także u: '
@@ -30,7 +39,7 @@ function renderContacts() {
         }
 
         $body.append(
-            '<tr class="contact-row' + (contact.active ? '' : ' v1-inactive') + '" data-id="' + contact.id + '" data-active="' + (contact.active ? 1 : 0) + '">'
+            '<tr class="contact-row' + (contact.active ? '' : ' v1-inactive') + '" data-id="' + contact.id + '">'
             + '<td><strong>' + fullName(contact) + '</strong><br><small>' + contact.position + '</small>' + shared + '</td>'
             + '<td>' + contact.email + '</td>'
             + '<td>' + contact.phone + '</td>'
@@ -39,21 +48,7 @@ function renderContacts() {
         );
     });
 
-    $('#contacts-count').text(contacts.length);
-}
-
-function applyActiveFilter() {
-    var onlyActive = $('#only-active').is(':checked');
-
-    $('.contact-row').each(function () {
-        if (onlyActive && $(this).data('active') == 0) {
-            $(this).fadeOut(200);
-        } else {
-            $(this).fadeIn(200);
-        }
-    });
-
-    $('#contacts-count').text($('.contact-row:visible').length);
+    $('#contacts-count').text(visible.length);
 }
 
 function renderNotes(notes) {
@@ -113,7 +108,7 @@ $(function () {
 
     getNotes(CLIENT_ID).then(renderNotes);
 
-    $('#only-active').bind('change', applyActiveFilter);
+    $('#only-active').on('change', renderContacts);
 
     $('#contacts-body').on('click', '.js-edit-contact', function (event) {
         event.preventDefault();
