@@ -85,14 +85,13 @@ function openContactForm(contactId) {
 function saveContact(event) {
     event.preventDefault();
     var $form = $(this);
-    var data = {};
-
-    $.each($form.serializeArray(), function (index, field) {
-        data[field.name] = field.value;
-    });
-
-    var contactId = Number(data.id);
-    delete data.id;
+    var contactId = Number($form.find('[name=id]').val());
+    var data = {
+        position: $form.find('[name=position]').val(),
+        phone: $form.find('[name=phone]').val(),
+        active: $form.find('[name=active]').prop('checked'),
+        marketingConsent: $form.find('[name=marketingConsent]').prop('checked')
+    };
 
     updateContact(contactId, CLIENT_ID, data)
         .then(function (updated) {
