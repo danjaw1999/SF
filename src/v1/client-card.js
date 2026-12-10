@@ -9,12 +9,19 @@ import { formatDateTime, fullName } from '../shared/format.js';
 var CLIENT_ID = 1;
 var contacts = [];
 
+function buildIcon(name) {
+    return $('<i>').addClass(iconClass(name, LAYOUT_V1)).attr('aria-hidden', 'true');
+}
+
 function renderClient(client) {
-    $('#client-name').html(client.name);
-    $('#client-details').html(
-        '<dt>NIP</dt><dd>' + client.taxId + '</dd>'
-        + '<dt>Miasto</dt><dd>' + client.city + '</dd>'
-        + '<dt>Opiekun</dt><dd><i class="' + iconClass('user', LAYOUT_V1) + '"></i> ' + client.owner + '</dd>'
+    $('#client-name').text(client.name);
+    $('#client-details').empty().append(
+        $('<dt>').text('NIP'),
+        $('<dd>').text(client.taxId),
+        $('<dt>').text('Miasto'),
+        $('<dd>').text(client.city),
+        $('<dt>').text('Opiekun'),
+        $('<dd>').append(buildIcon('user'), document.createTextNode(' ' + client.owner))
     );
 }
 
@@ -26,41 +33,63 @@ function visibleContacts() {
     });
 }
 
+function buildContactRow(contact) {
+    var $nameCell = $('<td>').append(
+        $('<strong>').text(fullName(contact)),
+        $('<br>'),
+        $('<small>').text(contact.position)
+    );
+
+    if (contact.sharedWith.length > 0) {
+        var sharedNames = contact.sharedWith.map(function (item) { return item.clientName; }).join(', ');
+
+        $nameCell.append(
+            $('<div class="v1-shared">').append(
+                buildIcon('shared'),
+                document.createTextNode(' Kontakt także u: ' + sharedNames)
+            )
+        );
+    }
+
+    return $('<tr class="contact-row">')
+        .toggleClass('v1-inactive', !contact.active)
+        .attr('data-id', contact.id)
+        .append(
+            $nameCell,
+            $('<td>').text(contact.email),
+            $('<td>').text(contact.phone),
+            $('<td>').append(
+                $('<a href="#" class="js-edit-contact">').append(buildIcon('edit'), document.createTextNode(' Edytuj'))
+            )
+        );
+}
+
 function renderContacts() {
-    var $body = $('#contacts-body').empty();
     var visible = visibleContacts();
 
-    $.each(visible, function (index, contact) {
-        var shared = '';
-        if (contact.sharedWith.length > 0) {
-            shared = '<div class="v1-shared"><i class="' + iconClass('shared', LAYOUT_V1) + '"></i> Kontakt także u: '
-                + contact.sharedWith.map(function (item) { return item.clientName; }).join(', ')
-                + '</div>';
-        }
-
-        $body.append(
-            '<tr class="contact-row' + (contact.active ? '' : ' v1-inactive') + '" data-id="' + contact.id + '">'
-            + '<td><strong>' + fullName(contact) + '</strong><br><small>' + contact.position + '</small>' + shared + '</td>'
-            + '<td>' + contact.email + '</td>'
-            + '<td>' + contact.phone + '</td>'
-            + '<td><a href="#" class="js-edit-contact"><i class="' + iconClass('edit', LAYOUT_V1) + '"></i> Edytuj</a></td>'
-            + '</tr>'
-        );
-    });
-
+    $('#contacts-body').empty().append(visible.map(buildContactRow));
     $('#contacts-count').text(visible.length);
 }
 
+function buildNoteItem(note) {
+    return $('<li class="v1-note">').append(
+        $('<div class="v1-note-meta">').append(
+            buildIcon('note'),
+            document.createTextNode(' ' + note.author + ', ' + formatDateTime(note.createdAt))
+        ),
+        $('<div class="v1-note-content">').text(note.content)
+    );
+}
+
 function renderNotes(notes) {
-    var html = '';
-    $.each(notes, function (index, note) {
-        html += '<li class="v1-note">'
-            + '<div class="v1-note-meta"><i class="' + iconClass('note', LAYOUT_V1) + '"></i> '
-            + note.author + ', ' + formatDateTime(note.createdAt) + '</div>'
-            + '<div class="v1-note-content">' + note.content + '</div>'
-            + '</li>';
-    });
-    $('#notes-list').html(html || '<li class="v1-note">Brak notatek.</li>');
+    var $list = $('#notes-list').empty();
+
+    if (notes.length === 0) {
+        $list.append($('<li class="v1-note">').text('Brak notatek.'));
+        return;
+    }
+
+    $list.append(notes.map(buildNoteItem));
 }
 
 function openContactForm(contactId) {
@@ -72,7 +101,7 @@ function openContactForm(contactId) {
     $form.find('[name=phone]').val(contact.phone);
     $form.find('[name=active]').prop('checked', contact.active);
     $form.find('[name=marketingConsent]').prop('checked', contact.marketingConsent);
-    $('#contact-form-name').html(fullName(contact));
+    $('#contact-form-name').text(fullName(contact));
     $('#contact-form-message').text('');
     $form.fadeIn(200);
 }
