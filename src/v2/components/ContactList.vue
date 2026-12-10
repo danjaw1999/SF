@@ -16,6 +16,10 @@ defineEmits(['toggle']);
         <strong>{{ fullName(contact) }}</strong>
         <span class="contact-list-item-position">{{ contact.position }}</span>
         <span>{{ contact.email }} · {{ contact.phone }}</span>
+        <span v-if="contact.sharedWith.length > 0" class="contact-list-item-shared">
+          <span :class="iconClass('shared', LAYOUT_V2)" aria-hidden="true"></span>
+          Kontakt także u: {{ contact.sharedWith.map((item) => item.clientName).join(', ') }}
+        </span>
       </div>
       <div class="contact-list-item-actions">
         <span class="badge" :tone="contact.active ? 'success' : 'muted'">
@@ -57,6 +61,14 @@ defineEmits(['toggle']);
     &-position {
       font-size: var(--st-font-size-sm);
       color: var(--st-font-color-secondary);
+    }
+
+    &-shared {
+      display: flex;
+      align-items: baseline;
+      gap: var(--st-spacing-sm);
+      font-size: var(--st-font-size-sm);
+      color: var(--st-warning);
     }
 
     &-actions {
