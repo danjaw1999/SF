@@ -15,7 +15,7 @@ defineProps({
         <span :class="iconClass('note', LAYOUT_V2)" aria-hidden="true"></span>
         {{ note.author }}, {{ formatDateTime(note.createdAt) }}
       </div>
-      <div class="note-list-item-content" v-html="note.content"></div>
+      <div class="note-list-item-content">{{ note.content }}</div>
     </li>
   </ul>
 </template>
@@ -39,6 +39,11 @@ defineProps({
     &-meta {
       font-size: var(--st-font-size-sm);
       color: var(--st-font-color-secondary);
+    }
+
+    &-content {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
     }
   }
 }
