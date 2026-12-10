@@ -3,6 +3,7 @@ import { onMounted, ref } from 'vue';
 import { getClient, getNotes, updateContact } from '../shared/api.js';
 import ClientHeader from './components/ClientHeader.vue';
 import ContactList from './components/ContactList.vue';
+import NoteForm from './components/NoteForm.vue';
 import NoteList from './components/NoteList.vue';
 
 const CLIENT_ID = 1;
@@ -24,6 +25,10 @@ async function toggleContact(contact) {
     client.value.contacts = client.value.contacts.map((item) => (item.id === updated.id ? updated : item));
 }
 
+function addNote(note) {
+    notes.value = [note, ...notes.value];
+}
+
 onMounted(load);
 </script>
 
@@ -42,6 +47,7 @@ onMounted(load);
 
         <section class="panel" elevation="low">
           <h2 class="panel-title">Notatki</h2>
+          <NoteForm :client-id="CLIENT_ID" @created="addNote" />
           <NoteList :notes="notes" />
         </section>
       </div>
