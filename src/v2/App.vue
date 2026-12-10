@@ -50,12 +50,17 @@ onMounted(load);
 </template>
 
 <style lang="scss">
+@use 'sass:map';
+@use './style/breakpoints' as bp;
+
 .client-page {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--st-spacing-md);
   max-width: 1200px;
   margin: 0 auto;
   padding: var(--st-page-padding);
+  container-type: inline-size;
 
   &-loader {
     color: var(--st-font-color-secondary);
@@ -63,8 +68,12 @@ onMounted(load);
 
   &-body {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--st-spacing-md);
+
+    @container (min-width: #{map.get(bp.$container-breakpoints, cq-lg)}) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 }
 </style>
