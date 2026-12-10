@@ -1,0 +1,108 @@
+{
+  "clients": [
+    {
+      "id": 1,
+      "name": "Przedsiębiorstwo Handlowo-Usługowe Zakłady Przetwórstwa Owocowo-Warzywnego Sadownik Spółka z ograniczoną odpowiedzialnością Spółka Komandytowa",
+      "taxId": "5250001009",
+      "city": "Grójec",
+      "owner": "Anna Nowak",
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "name": "Logistyka Mazowsze S.A.",
+      "taxId": "1130001122",
+      "city": "Warszawa",
+      "owner": "Piotr Wiśniewski",
+      "status": "active"
+    },
+    {
+      "id": 3,
+      "name": "Chłodnie Grójeckie sp. z o.o.",
+      "taxId": "7970002233",
+      "city": "Grójec",
+      "owner": "Anna Nowak",
+      "status": "inactive"
+    }
+  ],
+  "contacts": [
+    {
+      "id": 11,
+      "clientIds": [1],
+      "firstName": "Marek",
+      "lastName": "Kowalczyk",
+      "position": "Prezes zarządu",
+      "email": "marek.kowalczyk@salestracker24.com",
+      "phone": "+48 600 100 200",
+      "active": true,
+      "marketingConsent": true
+    },
+    {
+      "id": 12,
+      "clientIds": [1, 2, 3],
+      "firstName": "Joanna",
+      "lastName": "Zielińska-Wróblewska",
+      "position": "Kierownik zakupów",
+      "email": "joanna.zielinska@salestracker24.com",
+      "phone": "+48 601 300 400",
+      "active": true,
+      "marketingConsent": true
+    },
+    {
+      "id": 13,
+      "clientIds": [1],
+      "firstName": "Tomasz",
+      "lastName": "Lewandowski",
+      "position": "Główny księgowy",
+      "email": "tomasz.lewandowski@salestracker24.com",
+      "phone": "+48 602 500 600",
+      "active": false,
+      "marketingConsent": false
+    },
+    {
+      "id": 14,
+      "clientIds": [1],
+      "firstName": "Kasia <img src=x onerror=\"alert('XSS: imię kontaktu')\">",
+      "lastName": "Test",
+      "position": "Asystentka",
+      "email": "kasia.test@salestracker24.com",
+      "phone": "+48 603 700 800",
+      "active": true,
+      "marketingConsent": false
+    },
+    {
+      "id": 15,
+      "clientIds": [1, 2],
+      "firstName": "Robert",
+      "lastName": "Mazur",
+      "position": "Kierownik magazynu",
+      "email": "robert.mazur@salestracker24.com",
+      "phone": "+48 604 900 000",
+      "active": false,
+      "marketingConsent": true
+    }
+  ],
+  "notes": [
+    {
+      "id": 101,
+      "clientId": 1,
+      "author": "Anna Nowak",
+      "content": "Spotkanie w siedzibie klienta.\nUstalenia:\n- oferta na chłodnię do 15.01\n- kontakt w sprawie faktur: T. Lewandowski",
+      "createdAt": "2026-11-28T09:15:00+01:00"
+    },
+    {
+      "id": 102,
+      "clientId": 1,
+      "author": "Piotr Wiśniewski",
+      "content": "Klient prosi o <b>pilny</b> kontakt. Treść skopiowana z maila: <img src=x onerror=\"alert('XSS: notatka')\">",
+      "createdAt": "2026-12-02T14:40:00+01:00"
+    },
+    {
+      "id": 103,
+      "clientId": 1,
+      "author": "Anna Nowak",
+      "content": "Telefon od prezesa. Przesunięcie terminu dostaw na luty.",
+      "createdAt": "2026-12-05T11:05:00+01:00"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+/* Minimal icon sets for the task. Real projects use icon fonts; here glyphs are plain characters. */
+.ico-v1,
+.ico {
+    display: inline-block;
+    width: 1em;
+    font-style: normal;
+    text-align: center;
+}
+
+.ico-v1-pencil::before { content: "\270E"; }
+.ico-v1-link::before { content: "\26AF"; }
+.ico-v1-comment::before { content: "\2709"; }
+.ico-v1-user::before { content: "\263A"; }
+.ico-v1-off::before { content: "\23FB"; }
+
+.ico-edit::before { content: "\270F"; }
+.ico-link::before { content: "\1F517"; }
+.ico-note::before { content: "\1F4DD"; }
+.ico-user::before { content: "\1F464"; }
+.ico-toggle::before { content: "\23FB"; }

@@ -1,0 +1,10 @@
+// Container query breakpoints. Use them in @container rules, never raw pixel values.
+// Importing this file emits no CSS, so components can @use it freely:
+//   @use 'sass:map';
+//   @use '../style/breakpoints' as bp;
+//   @container (min-width: #{map.get(bp.$container-breakpoints, cq-md)}) { ... }
+$container-breakpoints: (
+    cq-sm: 360px,
+    cq-md: 600px,
+    cq-lg: 900px,
+);

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Karta klienta (v1)</title>
+</head>
+<body class="layout-v1">
+    <nav class="v1-topbar">
+        <span class="v1-topbar-brand">CRM</span>
+        <a class="v1-topbar-link" href="/">Zmień layout</a>
+    </nav>
+
+    <div class="container v1-page">
+        <div class="v1-box" id="client-box">
+            <div class="v1-box-heading">
+                <h1 class="v1-box-title" id="client-name">Ładowanie…</h1>
+            </div>
+            <div class="v1-box-body">
+                <dl class="v1-details" id="client-details"></dl>
+            </div>
+        </div>
+
+        <div class="v1-box">
+            <div class="v1-box-heading">
+                <h2 class="v1-box-title">Kontakty (<span id="contacts-count">0</span>)</h2>
+                <label class="v1-filter">
+                    <input type="checkbox" id="only-active"> tylko aktywne
+                </label>
+            </div>
+            <div class="v1-box-body">
+                <table class="table v1-table">
+                    <thead>
+                        <tr>
+                            <th>Osoba</th>
+                            <th>E-mail</th>
+                            <th>Telefon</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="contacts-body"></tbody>
+                </table>
+
+                <form id="contact-form" class="v1-contact-form" style="display: none">
+                    <h3 class="v1-contact-form-title">Edycja kontaktu: <span id="contact-form-name"></span></h3>
+                    <input type="hidden" name="id">
+                    <div class="mb-2">
+                        <label class="form-label" for="contact-position">Stanowisko</label>
+                        <input class="form-control" type="text" id="contact-position" name="position">
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label" for="contact-phone">Telefon</label>
+                        <input class="form-control" type="text" id="contact-phone" name="phone">
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="contact-active" name="active">
+                        <label class="form-check-label" for="contact-active">Kontakt aktywny</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="contact-consent" name="marketingConsent">
+                        <label class="form-check-label" for="contact-consent">Zgoda marketingowa</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Zapisz</button>
+                    <a href="#" class="btn btn-link js-cancel-contact">Anuluj</a>
+                    <div class="v1-message" id="contact-form-message"></div>
+                </form>
+            </div>
+        </div>
+
+        <div class="v1-box">
+            <div class="v1-box-heading">
+                <h2 class="v1-box-title">Notatki</h2>
+            </div>
+            <div class="v1-box-body">
+                <ul class="v1-notes" id="notes-list"></ul>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/src/v1/client-card.js"></script>
+</body>
+</html>

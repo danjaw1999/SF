@@ -1,0 +1,89 @@
+@use 'tokens';
+
+body {
+    margin: 0;
+    font-family: var(--st-font-family);
+    font-size: var(--st-font-size-base);
+    color: var(--st-font-color-primary);
+    background-color: var(--st-body-primary);
+}
+
+[elevation="low"] {
+    box-shadow: var(--st-shadow-elevation-low);
+}
+
+[elevation="medium"] {
+    box-shadow: var(--st-shadow-elevation-medium);
+}
+
+.btn {
+    --st-btn-padding: var(--st-spacing-xs) var(--st-spacing-md);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--st-spacing-xs);
+    padding: var(--st-btn-padding);
+    font: inherit;
+    font-weight: var(--st-font-weight-medium);
+    text-decoration: none;
+    border: 1px solid var(--st-border-color);
+    border-radius: var(--st-border-radius-sm);
+    color: var(--st-font-color-primary);
+    background-color: var(--st-body-secondary);
+    cursor: pointer;
+    transition: background-color var(--st-timing-quick) ease, border-color var(--st-timing-quick) ease;
+
+    &:hover {
+        background-color: var(--st-body-primary);
+    }
+
+    &[variant="primary"] {
+        border-color: var(--st-primary);
+        color: var(--st-white);
+        background-color: var(--st-primary);
+
+        &:hover {
+            background-color: var(--st-primary-hover);
+        }
+    }
+
+    &:disabled {
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--st-spacing-xs);
+    padding: 2px var(--st-spacing-sm);
+    font-size: var(--st-font-size-sm);
+    border-radius: var(--st-border-radius-sm);
+
+    &[tone="success"] {
+        color: var(--st-success);
+        background-color: var(--st-success-subtle);
+    }
+
+    &[tone="muted"] {
+        color: var(--st-font-color-secondary);
+        background-color: var(--st-body-primary);
+    }
+
+    &[tone="warning"] {
+        color: var(--st-warning);
+        background-color: var(--st-warning-subtle);
+    }
+}
+
+.panel {
+    padding: var(--st-spacing-md);
+    border: 1px solid var(--st-border-color);
+    border-radius: var(--st-border-radius-md);
+    background-color: var(--st-body-secondary);
+
+    &-title {
+        margin: 0 0 var(--st-spacing-md);
+        font-size: var(--st-font-size-lg);
+    }
+}
